@@ -2,6 +2,13 @@
 
 Release notes per version live in [`docs/releases/`](docs/releases/).
 
+## 0.1.8
+
+- `sympress.preparedSql` accepts `(string) $wpdb->prepare(...)`. Callers cast the
+  result because `prepare()` may return `null`.
+
+See [docs/releases/0.1.8.md](docs/releases/0.1.8.md).
+
 ## 0.1.7
 
 - `sympress.preparedSql` checks untyped `$this->wpdb` and untyped receivers of
