@@ -56,7 +56,7 @@ methods on typed `wpdb` receivers, including properties, aliases and factories,
 on untyped `global $wpdb` / `$GLOBALS['wpdb']` / `$this->wpdb`, and on any
 untyped receiver for wpdb's own `get_var()`, `get_col()`, `get_row()` and
 `get_results()`. Constant SQL and direct
-`wpdb::prepare()` with a constant template pass. Core table-name properties
+`wpdb::prepare()` with a constant template pass, also behind a `(string)` cast. Core table-name properties
 (`$wpdb->prefix`, `base_prefix`, `posts`, `options`, `users` …) count as
 constant inside interpolated or concatenated SQL; custom properties do not.
 Unknown SQL variables, interpolated templates, value concatenation and another
