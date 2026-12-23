@@ -38,5 +38,7 @@ class SqlFixture
         $connection->query($connection->prepare("SELECT $value"));
         $connection->query($connection->prepare('SELECT %s', $value) . $value);
         $union->query($value);
+        $connection->query((string) $connection->prepare('SELECT %s', $value));
+        $connection->query((string) $value);
     }
 }

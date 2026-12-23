@@ -11,6 +11,7 @@ use PHPStan\Type\ObjectType;
 use PhpParser\Node;
 use PhpParser\Node\Expr\ArrayDimFetch;
 use PhpParser\Node\Expr\BinaryOp\Concat;
+use PhpParser\Node\Expr\Cast\String_ as StringCast;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\PropertyFetch;
 use PhpParser\Node\Expr\Variable;
@@ -48,6 +49,10 @@ final class PreparedSqlRule implements Rule
             return [];
         }
         $query = $this->query($node);
+        // prepare() may return null, so callers cast its result.
+        if ($query instanceof StringCast) {
+            $query = $query->expr;
+        }
         if ($query === null || $this->constant($query, $scope, $node->var) || $this->prepared($query, $scope, $node->var)) {
             return [];
         }
